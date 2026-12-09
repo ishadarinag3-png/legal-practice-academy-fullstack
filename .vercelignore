@@ -1,0 +1,15 @@
+# Files that must NEVER be deployed to Vercel (the public site):
+#   content-source/ — the locked chapter source files. The chapters live
+#     in the database now; these copies exist only so the import can be
+#     re-run and re-verified. If they were deployed, anyone could open
+#     them directly and the paywall would be fake.
+#   scripts/ test/ docs/ db/ — build, test and operator tooling.
+#     The import and migration scripts run on the operator's machine
+#     with DATABASE_URL, never on Vercel.
+# node_modules is handled by Vercel itself (it installs from
+# package.json) and is NOT listed here.
+content-source/
+scripts/
+test/
+docs/
+db/

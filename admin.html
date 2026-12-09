@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Legal Practice Academy</title>
+<link rel="stylesheet" href="assets/design-system.css">
+<style>
+  /* Admin-page-only styles (tables/forms the lesson pages do not use). */
+  body { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  .admin-table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
+  .admin-table th, .admin-table td { border: 1px solid var(--hatch-widget-border, #ccc); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  .admin-table th { background: var(--hatch-widget-surface-muted, #f2f2f2); }
+  .admin-table tr { cursor: pointer; }
+  .admin-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .admin-row input, .admin-row select { padding: .35rem .5rem; font: inherit; }
+  .admin-row button { padding: .35rem .8rem; font: inherit; cursor: pointer; }
+  .admin-note { font-size: .9rem; opacity: .85; }
+  .admin-error { color: #a00; font-weight: bold; }
+  .admin-ok { color: #060; font-weight: bold; }
+  section.admin-section { margin: 2rem 0; }
+  #admin-status { margin: .5rem 0 1rem; }
+</style>
+</head>
+<body>
+<nav><b>Legal Practice Academy · Admin</b> <a href="index.html">Home / Index</a></nav>
+<main>
+  <h1>Admin dashboard</h1>
+  <p id="admin-status">Checking who is signed in…</p>
+  <p id="admin-message" role="status"></p>
+
+  <div id="admin-body" hidden>
+    <section class="admin-section" id="sec-users">
+      <h2>Users</h2>
+      <div class="admin-row">
+        <input id="user-search" type="search" placeholder="Search email or name" aria-label="Search users">
+        <button id="user-search-btn" type="button">Search</button>
+        <button id="user-prev" type="button">← Previous</button>
+        <button id="user-next" type="button">Next →</button>
+        <span id="user-page-label" class="admin-note"></span>
+      </div>
+      <table class="admin-table" id="users-table">
+        <thead><tr><th>Email</th><th>Role</th><th>Verified</th><th>Created</th><th>Unlocks</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="user-detail" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-section" id="sec-payments">
+      <h2>Payments</h2>
+      <div class="admin-row">
+        <select id="payment-status" aria-label="Filter payments by status">
+          <option value="">All statuses</option>
+          <option value="captured">captured</option>
+          <option value="failed">failed</option>
+          <option value="refunded">refunded</option>
+        </select>
+        <button id="payment-refresh" type="button">Refresh</button>
+        <span class="admin-note">Refunds are manual, from the Razorpay dashboard. This list never moves money.</span>
+      </div>
+      <table class="admin-table" id="payments-table">
+        <thead><tr><th>Buyer</th><th>Amount</th><th>Method</th><th>Status</th><th>Razorpay payment</th><th>Date</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="admin-section" id="sec-price">
+      <h2>Price — All Phases 2–20 unlock</h2>
+      <p id="price-current" class="admin-note">Loading price…</p>
+      <div class="admin-row" id="price-form">
+        <label>New price (paise, whole rupees × 100): <input id="price-input" type="number" min="100" max="10000000" step="1" inputmode="numeric"></label>
+        <button id="price-save" type="button">Change price</button>
+        <span class="admin-note">A price change applies to NEW orders only. Past payments never change. Owner only.</span>
+      </div>
+    </section>
+
+    <section class="admin-section" id="sec-content">
+      <h2>Content overview (read-only)</h2>
+      <p class="admin-note">Content is not edited here. Lesson text changes stay a reviewed change to the site files.</p>
+      <p id="content-totals"></p>
+      <table class="admin-table" id="content-table">
+        <thead><tr><th>Phase</th><th>Chapters</th><th>Free</th><th>Locked</th><th>Not yet written</th><th>Draft</th><th>Sections</th><th>MCQs</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="admin-section" id="sec-audit">
+      <h2>Audit log</h2>
+      <div class="admin-row">
+        <input id="audit-action" type="text" placeholder="Filter by action, e.g. admin.role_changed" aria-label="Filter audit by action">
+        <button id="audit-refresh" type="button">Filter</button>
+      </div>
+      <table class="admin-table" id="audit-table">
+        <thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Target</th><th>Detail</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="admin-section" id="sec-backup">
+      <h2>Backup</h2>
+      <div class="admin-row">
+        <button id="backup-run" type="button">Run backup now</button>
+        <span class="admin-note">Owner only. The daily backup also runs automatically at 02:00 UTC.</span>
+      </div>
+      <p id="backup-result" class="admin-note"></p>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var me = null; // { user, unlocked } from GET /api/auth/me
+  var userPage = 1;
+  var selectedUserId = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function rupees(paise) {
+    return '₹' + (paise / 100).toLocaleString('en-IN');
+  }
+
+  function showMessage(text, isError) {
+    var el = document.getElementById('admin-message');
+    el.textContent = text || '';
+    el.className = isError ? 'admin-error' : 'admin-ok';
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch(path, {
+      method: opts.method || 'GET',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error((data && data.message) || ('Request failed: ' + res.status));
+          err.status = res.status;
+          err.code = data && data.error;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function loadUsers() {
+    var q = document.getElementById('user-search').value.trim();
+    var path = '/api/admin/users?page=' + userPage + '&limit=20' + (q ? '&q=' + encodeURIComponent(q) : '');
+    return api(path).then(function (data) {
+      document.getElementById('user-page-label').textContent =
+        'Page ' + data.page + ' of ' + Math.max(1, Math.ceil(data.total / data.limit)) + ' (' + data.total + ' users)';
+      var rows = data.users.map(function (u) {
+        return '<tr data-user-id="' + esc(u.id) + '"><td>' + esc(u.email) + '</td><td>' + esc(u.role) +
+          '</td><td>' + (u.emailVerified ? 'yes' : 'no') + '</td><td>' + esc(u.createdAt || '') +
+          '</td><td>' + esc((u.entitlements || []).join(', ')) + '</td></tr>';
+      }).join('');
+      document.querySelector('#users-table tbody').innerHTML = rows || '<tr><td colspan="5">No users found.</td></tr>';
+    });
+  }
+
+  function loadUserDetail(id) {
+    selectedUserId = id;
+    return api('/api/admin/users/' + encodeURIComponent(id)).then(function (data) {
+      var u = data.user;
+      var isOwner = me && me.user && me.user.role === 'owner';
+      var ent = data.entitlements.map(function (e) {
+        return esc(e.slug) + ' (' + esc(e.grantedBy) + ', ' + esc(e.grantedAt || '') + ')';
+      }).join('<br>') || 'No unlocks.';
+      var pays = data.payments.map(function (p) {
+        return esc(p.razorpay_payment_id || '') + ' · ' + rupees(p.amount_paise) + ' · ' + esc(p.status);
+      }).join('<br>') || 'No payments.';
+      document.getElementById('user-detail').innerHTML =
+        '<h3>' + esc(u.email) + ' — ' + esc(u.role) + '</h3>' +
+        '<p>Unlocks:<br>' + ent + '</p>' +
+        '<p>Payments:<br>' + pays + '</p>' +
+        '<p>Completed chapters: ' + data.progress.completedCount + ' (' +
+        esc(data.progress.completedChapters.join(', ')) + ')</p>' +
+        '<div class="admin-row">' +
+        '<label>Role: <select id="detail-role">' +
+        ['user', 'admin', 'owner'].map(function (r) {
+          return '<option value="' + r + '"' + (r === u.role ? ' selected' : '') + '>' + r + '</option>';
+        }).join('') + '</select></label>' +
+        '<button id="detail-role-save" type="button"' + (isOwner ? '' : ' disabled') + '>Change role</button>' +
+        '<button id="detail-grant" type="button">Grant unlock</button>' +
+        '<button id="detail-revoke" type="button">Revoke unlock</button>' +
+        (isOwner ? '' : '<span class="admin-note">Role changes are owner only.</span>') +
+        '</div>';
+      document.getElementById('detail-role-save').addEventListener('click', function () {
+        var role = document.getElementById('detail-role').value;
+        api('/api/admin/users/' + encodeURIComponent(id) + '/role', { method: 'POST', body: { role: role } })
+          .then(function () { showMessage('Role changed to ' + role + '.'); return loadUsers().then(function () { return loadUserDetail(id); }); })
+          .catch(function (e) { showMessage(e.message, true); });
+      });
+      document.getElementById('detail-grant').addEventListener('click', function () {
+        api('/api/admin/entitlements/grant', { method: 'POST', body: { userId: id } })
+          .then(function () { showMessage('Unlock granted.'); return loadUsers().then(function () { return loadUserDetail(id); }); })
+          .catch(function (e) { showMessage(e.message, true); });
+      });
+      document.getElementById('detail-revoke').addEventListener('click', function () {
+        api('/api/admin/entitlements/revoke', { method: 'POST', body: { userId: id } })
+          .then(function () { showMessage('Unlock revoked. The payment record stays on file.'); return loadUsers().then(function () { return loadUserDetail(id); }); })
+          .catch(function (e) { showMessage(e.message, true); });
+      });
+    });
+  }
+
+  function loadPayments() {
+    var status = document.getElementById('payment-status').value;
+    var path = '/api/admin/payments?limit=20' + (status ? '&status=' + encodeURIComponent(status) : '');
+    return api(path).then(function (data) {
+      var rows = data.payments.map(function (p) {
+        return '<tr><td>' + esc(p.email || '') + '</td><td>' + rupees(p.amount_paise) + '</td><td>' +
+          esc(p.method || '') + '</td><td>' + esc(p.status) + '</td><td>' +
+          esc(p.razorpay_payment_id || '') + '</td><td>' + esc(p.created_at || '') + '</td></tr>';
+      }).join('');
+      document.querySelector('#payments-table tbody').innerHTML = rows || '<tr><td colspan="6">No payments found.</td></tr>';
+    });
+  }
+
+  function loadPrice() {
+    return api('/api/admin/products').then(function (data) {
+      var p = (data.products || [])[0];
+      if (!p) { document.getElementById('price-current').textContent = 'No product found.'; return; }
+      document.getElementById('price-current').textContent =
+        'Current price: ' + rupees(p.price_paise) + ' (' + p.price_paise + ' paise) for “' + p.name + '”.';
+      document.getElementById('price-input').value = p.price_paise;
+      var isOwner = me && me.user && me.user.role === 'owner';
+      document.getElementById('price-save').disabled = !isOwner;
+    });
+  }
+
+  function loadContent() {
+    return api('/api/admin/content').then(function (data) {
+      var t = data.totals;
+      document.getElementById('content-totals').textContent =
+        '200 chapters planned: ' + t.free + ' free · ' + t.locked + ' locked · ' +
+        t.notAvailable + ' not yet written · ' + t.draft + ' draft · ' +
+        t.sections + ' sections · ' + t.mcqs + ' MCQs (stored counts).';
+      var rows = data.phases.map(function (ph) {
+        return '<tr><td>' + ph.phase_no + '</td><td>' + ph.chapters + '</td><td>' + ph.free +
+          '</td><td>' + ph.locked + '</td><td>' + ph.notAvailable + '</td><td>' + ph.draft +
+          '</td><td>' + ph.sections + '</td><td>' + ph.mcqs + '</td></tr>';
+      }).join('');
+      document.querySelector('#content-table tbody').innerHTML = rows;
+    });
+  }
+
+  function loadAudit() {
+    var action = document.getElementById('audit-action').value.trim();
+    var path = '/api/admin/audit?limit=20' + (action ? '&action=' + encodeURIComponent(action) : '');
+    return api(path).then(function (data) {
+      var rows = data.entries.map(function (e) {
+        return '<tr><td>' + esc(e.created_at || '') + '</td><td>' + esc(e.action) + '</td><td>' +
+          esc(e.actor_user_id || '') + '</td><td>' + esc(e.target_type || '') + ' ' + esc(e.target_id || '') +
+          '</td><td>' + esc(JSON.stringify(e.detail || {})) + '</td></tr>';
+      }).join('');
+      document.querySelector('#audit-table tbody').innerHTML = rows || '<tr><td colspan="5">No audit entries found.</td></tr>';
+    });
+  }
+
+  function loadAll() {
+    return Promise.all([loadUsers(), loadPayments(), loadPrice(), loadContent(), loadAudit()])
+      .catch(function (e) { showMessage(e.message, true); });
+  }
+
+  function init() {
+    api('/api/auth/me').then(function (data) {
+      me = data;
+      var role = data.user && data.user.role;
+      if (role !== 'owner' && role !== 'admin') {
+        document.getElementById('admin-status').textContent =
+          'This page is for the site owner and admins. Please sign in with an admin or owner account.';
+        return;
+      }
+      document.getElementById('admin-status').textContent =
+        'Signed in as ' + data.user.email + ' (' + role + ').';
+      document.getElementById('admin-body').hidden = false;
+      document.getElementById('user-search-btn').addEventListener('click', function () { userPage = 1; loadUsers(); });
+      document.getElementById('user-prev').addEventListener('click', function () { if (userPage > 1) { userPage -= 1; loadUsers(); } });
+      document.getElementById('user-next').addEventListener('click', function () { userPage += 1; loadUsers(); });
+      document.querySelector('#users-table tbody').addEventListener('click', function (ev) {
+        var tr = ev.target && ev.target.closest ? ev.target.closest('tr[data-user-id]') : null;
+        if (tr) loadUserDetail(tr.getAttribute('data-user-id'));
+      });
+      document.getElementById('payment-refresh').addEventListener('click', loadPayments);
+      document.getElementById('payment-status').addEventListener('change', loadPayments);
+      document.getElementById('price-save').addEventListener('click', function () {
+        var v = Number(document.getElementById('price-input').value);
+        api('/api/admin/products', { method: 'PUT', body: { pricePaise: v } })
+          .then(function (d) { showMessage('Price changed to ' + rupees(d.product.price_paise) + ' for new orders. Past payments are unchanged.'); return loadPrice(); })
+          .catch(function (e) { showMessage(e.message, true); });
+      });
+      document.getElementById('audit-refresh').addEventListener('click', loadAudit);
+      document.getElementById('backup-run').addEventListener('click', function () {
+        document.getElementById('backup-result').textContent = 'Running backup…';
+        api('/api/admin/backup', { method: 'POST', body: {} })
+          .then(function (d) { document.getElementById('backup-result').textContent = 'Backup stored: ' + d.backup.fileName; })
+          .catch(function (e) { document.getElementById('backup-result').textContent = 'Backup failed: ' + e.message; });
+      });
+      loadAll();
+    }).catch(function () {
+      document.getElementById('admin-status').textContent =
+        'Could not check who is signed in (the API did not answer). Please sign in from the home page and try again.';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

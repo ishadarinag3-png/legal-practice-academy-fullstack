@@ -1,0 +1,8 @@
+# Secrets and local state — never commit these.
+.env
+.env.local
+.env.*.local
+node_modules/
+backups/
+*.log
+.DS_Store

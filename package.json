@@ -1,0 +1,29 @@
+{
+    "dependencies": {
+        "@vercel/blob": "2.9.0",
+        "pg": "8.13.1",
+        "razorpay": "2.9.6",
+        "resend": "4.2.0",
+        "zod": "3.23.8"
+    },
+    "description": "Legal Practice Academy civil-law website, full stack (merged Phases 1\u20132): auth, sessions, progress/bookmarks/notes, content API, Razorpay test-mode paywall (\u20b9999 unlocks phases 2\u201320), daily Blob backup. Node 22, no framework, Vercel Serverless Functions + Neon Postgres.",
+    "engines": {
+        "node": "22.x"
+    },
+    "name": "legal-practice-academy",
+    "private": true,
+    "scripts": {
+        "backup": "node scripts/backup.mjs",
+        "compare-content": "node scripts/compare-content.mjs",
+        "extract-phase-meta": "node scripts/extract-phase-meta.mjs",
+        "import-content": "node scripts/import-content.mjs",
+        "import-content:dry": "node scripts/import-content.mjs --dry-run",
+        "migrate": "node scripts/migrate.mjs",
+        "restore": "node scripts/restore.mjs",
+        "seed": "node scripts/seed.mjs",
+        "test": "node --test test/*.test.mjs",
+        "test:integration": "node --test test/integration.test.mjs"
+    },
+    "type": "module",
+    "version": "1.0.0"
+}

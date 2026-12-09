@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Verify your email — Legal Practice Academy</title><meta name="description" content="Verify your Legal Practice Academy email address."/><meta name="theme-color" content="#0f3d4d"/><style>*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#17233a;font:16px/1.8 system-ui,-apple-system,"Noto Sans Gurmukhi","Gurmukhi MN","Raavi",sans-serif}header{background:#142740;color:#fff;padding:14px 24px}header b{font-size:15px}main{max-width:640px;margin:48px auto;padding:0 20px}.card{background:#fff;border:1px solid #dce4ec;border-radius:15px;padding:28px}.card h1{font-size:24px;line-height:1.4;margin:0 0 12px}.card p{margin:8px 0}.card p[lang="pa"]{color:#475569}.ok{border-left:4px solid #0f766e}.bad{border-left:4px solid #b91c1c}.card a{color:#16487a}.card button{border:0;border-radius:9px;padding:10px 15px;cursor:pointer;background:#0f766e;color:#fff;font-weight:650;font-size:.9rem;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #3279af;outline-offset:3px}[hidden]{display:none!important}</style></head>
+<body>
+<header><b>Legal Practice Academy</b></header>
+<main>
+  <div class="card" id="checking">
+    <h1>Checking your link…</h1>
+    <p>Please wait a moment.</p>
+  </div>
+  <div class="card ok" id="verified" hidden>
+    <h1>Your email address is verified.</h1>
+    <p>Thank you. You can now sign in and use the full site.</p>
+    <p><a href="/">Back to the home page to sign in</a></p>
+  </div>
+  <div class="card bad" id="failed" hidden>
+    <h1>This link did not work.</h1>
+    <p id="failed-reason">This verification link is expired or has already been used.</p>
+    <p>If you already verified your email, please try signing in. If not, please ask the site owner for a new verification link.</p>
+    <p><a href="/">Back to the home page</a></p>
+  </div>
+  <div class="card bad" id="no-link" hidden>
+    <h1>This page needs a verification link.</h1>
+    <p>Open the link in your verification email to verify your address. The link works once, for 24 hours.</p>
+    <p><a href="/">Back to the home page</a></p>
+  </div>
+  <div class="card bad" id="offline" hidden>
+    <h1>We could not reach the server.</h1>
+    <p>Please check your connection and try again.</p>
+    <p><button type="button" id="retry">Try again</button></p>
+    <p><a href="/">Back to the home page</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var states = ['checking', 'verified', 'failed', 'no-link', 'offline'];
+  function show(id) {
+    states.forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+  }
+  function verify(token) {
+    show('checking');
+    fetch('/api/auth/verify-email?token=' + encodeURIComponent(token))
+      .then(function (res) { return res.json().then(function (data) { return { res: res, data: data }; }); })
+      .then(function (out) {
+        if (out.res.ok && out.data.verified) {
+          show('verified');
+        } else {
+          if (out.data && typeof out.data.message === 'string' && out.data.message) {
+            document.getElementById('failed-reason').textContent = out.data.message;
+          }
+          show('failed');
+        }
+      })
+      .catch(function () { show('offline'); });
+  }
+  var token = new URLSearchParams(window.location.search).get('token');
+  if (!token) {
+    show('no-link');
+  } else {
+    document.getElementById('retry').addEventListener('click', function () { verify(token); });
+    verify(token);
+  }
+})();
+</script>
+</body></html>
