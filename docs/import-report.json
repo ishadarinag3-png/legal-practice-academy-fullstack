@@ -1,0 +1,223 @@
+{
+  "imported_at": "2026-12-09T18:45:48.139Z",
+  "dry_run": false,
+  "source": "index.html + content-source/phase03-content.js + content-source/phase04-content.js (or civil-practice/ in the base tree)",
+  "front_matter": {
+    "path": "content-source/phase03-front-matter.html",
+    "sha256": "0b5bf4050e85e1f6ccb2f430fe6fd5962e005403050da58f0eba294463df7253",
+    "bytes": 3771
+  },
+  "chapters": [
+    {
+      "chapter_no": 21,
+      "phase_no": 3,
+      "title": "Contractual Rights",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 6414,
+      "bytes": 102897,
+      "content_sha256": "6ade6aef093db97fb1c996c8d56953f82e9a353bde72c75e637b9fe53097adf4"
+    },
+    {
+      "chapter_no": 22,
+      "phase_no": 3,
+      "title": "Sale of Goods, Partnership, Agency and Business Obligations",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 5180,
+      "bytes": 90002,
+      "content_sha256": "98f2e1554f909cf17dc7c01a94ca9846392ee3b343afd64b8e9e6abd2aac0d6b"
+    },
+    {
+      "chapter_no": 23,
+      "phase_no": 3,
+      "title": "Ownership, Possession and Transfer of Property",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 5071,
+      "bytes": 87909,
+      "content_sha256": "5127709be1e9cb783c8a5b4240b3613beed90c6c0dba400c10290887de32d8d3"
+    },
+    {
+      "chapter_no": 24,
+      "phase_no": 3,
+      "title": "Sale Deed, Mortgage, Lease, Gift and Registration",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 5362,
+      "bytes": 87361,
+      "content_sha256": "30e35f42395b43e27d14841eb18c90656b4f67be5a42aac0ae66ba3c21187470"
+    },
+    {
+      "chapter_no": 25,
+      "phase_no": 3,
+      "title": "Inheritance, Wills and Succession",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 5186,
+      "bytes": 82816,
+      "content_sha256": "4d7204ddf77ba244688a6f5cb87f7996464b3a77a1810403237e16ea9aaa05bd"
+    },
+    {
+      "chapter_no": 26,
+      "phase_no": 3,
+      "title": "Matrimonial Rights, Maintenance and Guardianship",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 4865,
+      "bytes": 82444,
+      "content_sha256": "75872082ca08a219b30655f4bef990317e14318d14d66c663d9b6b02e63a1217"
+    },
+    {
+      "chapter_no": 27,
+      "phase_no": 3,
+      "title": "Punjab Revenue Law and Agricultural Land Rights",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 4895,
+      "bytes": 89291,
+      "content_sha256": "6268d4a1912e12d6fa1e175a1dade6771fd7270f687ba223bd0d78883d9cd531"
+    },
+    {
+      "chapter_no": 28,
+      "phase_no": 3,
+      "title": "Tenancy, Rent and Village Common Lands",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 4467,
+      "bytes": 78000,
+      "content_sha256": "dae87e93375a76b96288bc010c35037a52b4b404ddf1ed6cdd1f515e9ca44d12"
+    },
+    {
+      "chapter_no": 29,
+      "phase_no": 3,
+      "title": "Tort, Negligence, Nuisance and Civil Liability",
+      "section_count": 25,
+      "mcq_count": 10,
+      "word_count": 4418,
+      "bytes": 81224,
+      "content_sha256": "7ceb61c8712e44ceb779f041e527ae1292db516edcad4018ed502680f3b50916"
+    },
+    {
+      "chapter_no": 30,
+      "phase_no": 3,
+      "title": "Consumer, Banking, Employment, Commercial and Statutory Rights",
+      "section_count": 26,
+      "mcq_count": 10,
+      "word_count": 5542,
+      "bytes": 86564,
+      "content_sha256": "97bc77748baeca94e383b441d28b900eab6ce0774fdcc12efec0725706af397f"
+    },
+    {
+      "chapter_no": 31,
+      "phase_no": 4,
+      "title": "Recovery of Money and Contractual Damages",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 6401,
+      "bytes": 102757,
+      "content_sha256": "c581d995830969d5b7bc1e71209cc4db1fb2b1e494ae5fb426930ece8c81ec12"
+    },
+    {
+      "chapter_no": 32,
+      "phase_no": 4,
+      "title": "Declaration of Civil Rights",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 5379,
+      "bytes": 85922,
+      "content_sha256": "9c36deae53f805cae6671bcfb9a2e3d774f39e048a9abfe00ee96a2f42b00c41"
+    },
+    {
+      "chapter_no": 33,
+      "phase_no": 4,
+      "title": "Permanent and Mandatory Injunction",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 5410,
+      "bytes": 88633,
+      "content_sha256": "c1cabc2dac1db5ecccb12826eb8af2fa436a61e4bfd66bcf80ef286e360dac3c"
+    },
+    {
+      "chapter_no": 34,
+      "phase_no": 4,
+      "title": "Recovery of Possession and Mesne Profits",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 5075,
+      "bytes": 83149,
+      "content_sha256": "581424f341847e04f522c05c9d962a727721b1167ee975b0273883a887210e38"
+    },
+    {
+      "chapter_no": 35,
+      "phase_no": 4,
+      "title": "Specific Performance of Contract",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 4885,
+      "bytes": 82701,
+      "content_sha256": "7c24dee31d10664a60ed67d757aeb3fd714b30b27792466c877d099a8211d308"
+    },
+    {
+      "chapter_no": 36,
+      "phase_no": 4,
+      "title": "Cancellation and Rectification of Instruments",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 4834,
+      "bytes": 82665,
+      "content_sha256": "1cc50763de8d31de9edd435395abf5903f3cbfccd434b2daf81ceac3748a9707"
+    },
+    {
+      "chapter_no": 37,
+      "phase_no": 4,
+      "title": "Partition and Separate Possession",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 4985,
+      "bytes": 81725,
+      "content_sha256": "3e1e2d4d9a7062159e73defd3178c4b6fa8fe28b71d2c0a2f9590a6fdb485df6"
+    },
+    {
+      "chapter_no": 38,
+      "phase_no": 4,
+      "title": "Accounts, Mortgage and Business Dissolution",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 5015,
+      "bytes": 80952,
+      "content_sha256": "24c2b74c254e1a5db2cab3058f167ad871897d1ec46c2d655dab2f5a2bb68afb"
+    },
+    {
+      "chapter_no": 39,
+      "phase_no": 4,
+      "title": "Compensation and Statutory Relief",
+      "section_count": 27,
+      "mcq_count": 8,
+      "word_count": 4882,
+      "bytes": 70307,
+      "content_sha256": "7f918becf6e44c14a1b93d0d3023cf5275899acb752c5d13b6ef15786b11321f"
+    },
+    {
+      "chapter_no": 40,
+      "phase_no": 4,
+      "title": "Alternative Remedies, Consequential Relief and Multiple Claims",
+      "section_count": 27,
+      "mcq_count": 6,
+      "word_count": 6313,
+      "bytes": 89969,
+      "content_sha256": "0c1dc2e724f1fedc108539359fdc6e75031f98244c226ccd270ca919f61da195"
+    }
+  ],
+  "totals": {
+    "chapters": 200,
+    "live": 40,
+    "sections": 1031,
+    "mcqs": 578,
+    "locked_sections": 521,
+    "locked_mcqs": 178,
+    "locked_words": 104579,
+    "locked_bytes": 1717288
+  },
+  "verified": "database re-read: all stored rows byte-identical to the source files"
+}
