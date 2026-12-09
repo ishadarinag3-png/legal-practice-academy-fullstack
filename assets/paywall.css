@@ -1,0 +1,54 @@
+/* Legal Practice Academy — paywall styles.
+ * Lock panel (shown inside a locked chapter article), the unlock /
+ * sign-in dialog, and the small "Locked" labels the client adds to
+ * chapter cards and the chapter selector. Uses the site's own CSS
+ * variables (see assets/design-system.css) so light and dark themes
+ * both work. No lesson text lives in this file. */
+
+.lpa-lock-panel {
+  max-width: var(--measure, 42rem);
+  margin: 2rem auto;
+  padding: 1.6rem 1.8rem;
+  border: 1px solid var(--gold, #b69a59);
+  border-left: 5px solid var(--gold, #b69a59);
+  border-radius: 8px;
+  background: var(--bg, #fff);
+  color: var(--heading, inherit);
+  text-align: left;
+}
+.lpa-lock-panel h2 { margin: 0 0 .4rem; font-size: 1.35rem; }
+.lpa-lock-panel .lpa-lock-price {
+  font-size: 1.6rem; font-weight: 700; color: var(--gold-text, #7a5e1f);
+  margin: .6rem 0 .2rem;
+}
+.lpa-lock-panel .lpa-lock-note { color: var(--muted, #666); margin: .2rem 0 1rem; }
+.lpa-lock-panel .lpa-lock-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.lpa-lock-panel button, .lpa-auth-dialog button {
+  cursor: pointer; border-radius: 6px; padding: .55rem 1.1rem;
+  font: inherit; font-weight: 600;
+}
+.lpa-btn-primary {
+  background: var(--navy, #1f3864); color: var(--on-navy, #fff);
+  border: 1px solid var(--navy, #1f3864);
+}
+.lpa-btn-secondary {
+  background: transparent; color: var(--link, #1f3864);
+  border: 1px solid var(--border, #999);
+}
+.lpa-lock-panel .lpa-lock-error { color: var(--burgundy, #8b1a1a); margin-top: .8rem; }
+.lpa-lock-panel .lpa-lock-status { color: var(--muted, #666); margin-top: .8rem; }
+.lpa-lock-note-inline { color: var(--gold-text, #7a5e1f); font-weight: 600; }
+
+/* Sign-in / sign-up dialog (native <dialog>). */
+.lpa-auth-dialog { border: 1px solid var(--border, #999); border-radius: 10px; padding: 1.4rem 1.6rem; max-width: 26rem; width: calc(100vw - 3rem); }
+.lpa-auth-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.lpa-auth-dialog h2 { margin-top: 0; }
+.lpa-auth-dialog label { display: block; margin: .7rem 0 .2rem; font-weight: 600; }
+.lpa-auth-dialog input {
+  width: 100%; box-sizing: border-box; padding: .5rem .6rem;
+  border: 1px solid var(--border, #999); border-radius: 6px; font: inherit;
+  background: var(--bg, #fff); color: var(--heading, inherit);
+}
+.lpa-auth-dialog .lpa-auth-actions { display: flex; gap: .6rem; margin-top: 1.1rem; flex-wrap: wrap; }
+.lpa-auth-dialog .lpa-auth-error { color: var(--burgundy, #8b1a1a); margin-top: .7rem; }
+.lpa-auth-dialog .lpa-auth-hint { color: var(--muted, #666); font-size: .9rem; }

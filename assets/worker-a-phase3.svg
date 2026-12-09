@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t d">
+  <title id="t">Illustration: a house and a field with a contract scroll</title>
+  <desc id="d">Original flat-style illustration for Phase 3, Substantive legal rights: property, land and contract. No real person, place or emblem is shown.</desc>
+  <rect width="320" height="200" fill="#FAF6EC"/>
+  <rect x="24" y="150" width="272" height="14" rx="7" fill="#142740"/>
+  <!-- field -->
+  <path d="M40 150 L40 118 Q120 96 200 118 L200 150 Z" fill="#DCFCE7" stroke="#0F766E" stroke-width="4"/>
+  <path d="M70 150 V122 M100 150 V116 M130 150 V116 M160 150 V120" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <!-- house -->
+  <path d="M196 96 L252 58 L308 96 Z" fill="#7B2D26"/>
+  <rect x="208" y="96" width="88" height="54" fill="#FFFFFF" stroke="#142740" stroke-width="4"/>
+  <rect x="240" y="116" width="24" height="34" fill="#142740"/>
+  <rect x="216" y="106" width="18" height="16" fill="#DBEAFE" stroke="#142740" stroke-width="3"/>
+  <rect x="270" y="106" width="18" height="16" fill="#DBEAFE" stroke="#142740" stroke-width="3"/>
+  <!-- contract scroll -->
+  <rect x="52" y="46" width="86" height="58" rx="6" fill="#FFFFFF" stroke="#B69A59" stroke-width="4"/>
+  <path d="M64 62 h62 M64 74 h62 M64 86 h40" stroke="#142740" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="122" cy="94" r="7" fill="#B69A59"/>
+</svg>

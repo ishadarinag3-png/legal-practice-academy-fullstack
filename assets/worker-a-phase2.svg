@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t d">
+  <title id="t">Illustration: a client file folder with papers and a magnifying glass</title>
+  <desc id="d">Original flat-style illustration for Phase 2, Client intake and investigation. No real person, place or emblem is shown.</desc>
+  <rect width="320" height="200" fill="#FAF6EC"/>
+  <rect x="24" y="150" width="272" height="14" rx="7" fill="#142740"/>
+  <!-- folder -->
+  <path d="M60 70 h70 l18 20 h92 v72 a8 8 0 0 1 -8 8 H68 a8 8 0 0 1 -8 -8 Z" fill="#B69A59"/>
+  <path d="M60 78 h180 v76 a8 8 0 0 1 -8 8 H68 a8 8 0 0 1 -8 -8 Z" fill="#DBEAFE" stroke="#142740" stroke-width="4"/>
+  <!-- papers -->
+  <rect x="82" y="52" width="72" height="92" rx="6" fill="#FFFFFF" stroke="#142740" stroke-width="4"/>
+  <path d="M94 74 h48 M94 88 h48 M94 102 h34" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="104" cy="126" r="7" fill="#7B2D26"/>
+  <!-- magnifying glass -->
+  <circle cx="218" cy="104" r="34" fill="#FFFFFF" fill-opacity="0.55" stroke="#142740" stroke-width="6"/>
+  <path d="M242 128 L272 158" stroke="#142740" stroke-width="10" stroke-linecap="round"/>
+  <path d="M206 92 h24 M206 104 h24" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+</svg>

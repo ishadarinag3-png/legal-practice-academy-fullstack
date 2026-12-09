@@ -1,0 +1,753 @@
+/* ==========================================================================
+   Legal Practice Academy — Civil Practice: Design System (Tranche 1)
+   --------------------------------------------------------------------------
+   One shared set of styles for the whole site. This file is loaded AFTER the
+   two inline <style> blocks in index.html, so rules here win ties with the
+   older rules. It does NOT edit the older CSS: it re-declares the same
+   components using the tokens below, so the light theme looks the same as
+   before and the dark theme only changes variable values.
+
+   Tokens (light theme = the site's existing colours, organised):
+     --navy     #142740  deep navy (top bar, headings)
+     --burgundy #7B2D26  deep burgundy (accents, case-law callouts)
+     --gold     #B69A59  antique gold (decorative borders/rules ONLY —
+                          2.51:1 on ivory, so NEVER body text)
+     --gold-text #7A5E1F darker gold, safe for text (5.64:1 on ivory)
+     --ivory    #FAF6EC  page background (light)
+     --charcoal #17233A  body text (14.54:1 on ivory)
+     --emerald  #0F766E  primary buttons (white on it: 5.47:1)
+
+   Contrast, measured with the WCAG relative-luminance formula
+   (see worker-a-log.md §5 for the full table — every body/heading/link/
+   button pair is >= 4.5:1 in BOTH themes). One adjustment was needed:
+   the old muted grey #64748B is 4.41:1 on ivory (FAIL), so --muted is
+   #475569 (7.02:1) in the light theme.
+
+   Fonts: Noto Sans Gurmukhi is vendored in assets/fonts/
+   (OFL 1.1 — see assets/fonts/OFL.txt). No Google Fonts link, no hotlink.
+   ========================================================================== */
+
+/* --- Vendored font: Noto Sans Gurmukhi (Gurmukhi subset, woff2) --- */
+@font-face {
+  font-family: "Noto Sans Gurmukhi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/noto-sans-gurmukhi-400.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+0A00-0A7F, U+2000-206F, U+20B9;
+}
+@font-face {
+  font-family: "Noto Sans Gurmukhi";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-gurmukhi-700.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+0A00-0A7F, U+2000-206F, U+20B9;
+}
+
+/* --- Tokens: light theme (default) --- */
+:root {
+  --navy: #142740;
+  --burgundy: #7b2d26;
+  --burgundy-soft: #e8a49c;
+  --gold: #b69a59;
+  --gold-text: #7a5e1f;
+  --ivory: #faf6ec;
+  --charcoal: #17233a;
+  --emerald: #0f766e;
+  --emerald-dark: #0b5a53;
+
+  --bg: var(--ivory);
+  --surface: #ffffff;
+  --surface-muted: #f1efe7;
+  --text: var(--charcoal);
+  --muted: #475569;
+  --border: #dce4ec;
+  --link: #1d4ed8;
+  --heading: var(--navy);
+  --accent-blue: #1e3a8a;
+  --accent-blue-tint: #dbeafe;
+  --kicker: #205474;
+  --hero-tint-a: #dbeafe;
+  --hero-tint-b: #dcfce7;
+  --tint-orange: #ffedd5;
+  --text-orange: #7c2d12;
+  --tint-green: #dcfce7;
+  --text-green: #14532d;
+  --tint-red: #fee2e2;
+  --text-red: #7f1d1d;
+  --on-navy: #ffffff;
+  --nav-btn: #30496a;
+  --focus: #3279af;
+  --shadow-sm: 0 2px 8px rgba(20, 39, 64, 0.10);
+  --shadow-md: 0 3px 12px rgba(20, 39, 64, 0.14);
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 15px;
+
+  --font-base: 17px;
+  --leading: 1.7;
+  --measure: 70ch;
+}
+
+/* --- Tokens: dark theme (dark slate/charcoal, NOT pure black) --- */
+[data-theme="dark"] {
+  --bg: #1e2833;
+  --surface: #2a3542;
+  --surface-muted: #232e3b;
+  --text: #ede8db;
+  --muted: #b9c2ce;
+  --border: #3a4756;
+  --link: #9cc0f5;
+  --heading: #a9c2e8;
+  --accent-blue: #a9c2e8;
+  --accent-blue-tint: #26374a;
+  --kicker: #9cc0f5;
+  --hero-tint-a: #26374a;
+  --hero-tint-b: #22392f;
+  --tint-orange: #4a2e1b;
+  --text-orange: #f5c9a8;
+  --tint-green: #1e3a2b;
+  --text-green: #9adbb4;
+  --tint-red: #4a2222;
+  --text-red: #f2a8a8;
+  --gold-text: #d9be7a;
+  --nav-btn: #3a5470;
+  --focus: #7fb3e0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Calm motion: smooth only when the reader has not asked for less --- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .lpa-navrow button, .lpa-bottomnav button, .lpa-back-fab, .lpa-top-fab,
+  .chap-card, .study-dirs a {
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* --- Base: body text 17px / 1.7, reading width ~70ch --- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--font-base)/var(--leading) system-ui, -apple-system,
+    "Noto Sans Gurmukhi", "Gurmukhi MN", "Raavi", sans-serif;
+}
+.layout main { max-width: var(--measure); }
+a { color: var(--link); }
+
+/* --- Top bar + buttons (same colours as before, now tokenised) --- */
+nav { background: var(--navy); color: var(--on-navy); }
+nav button { background: var(--nav-btn); color: var(--on-navy); }
+nav button[aria-pressed="true"] { background: var(--emerald); }
+button { background: var(--emerald); color: var(--on-navy); }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+nav select { background: var(--surface); color: var(--text); }
+
+/* --- Hero, cards, sections, tables --- */
+.hero {
+  background: linear-gradient(125deg, var(--hero-tint-a), var(--hero-tint-b));
+  border: 1px solid var(--border);
+}
+.hero small { color: var(--kicker); }
+.hero .subtle { color: var(--muted) !important; }
+aside {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+aside a { color: var(--link); border-top: 1px solid var(--border); }
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.section h2 span { background: var(--accent-blue-tint); color: var(--accent-blue); }
+.section h3 { color: var(--heading); }
+.section blockquote {
+  background: var(--accent-blue-tint);
+  border-left: 4px solid var(--focus);
+}
+.section th { background: var(--accent-blue-tint); color: var(--accent-blue); }
+.section td, .section th { border: 1px solid var(--border); }
+.section pre { background: var(--surface-muted); }
+.quiz .answer { background: var(--tint-green); color: var(--text-green); }
+.metric { background: var(--surface); border: 1px solid var(--border); }
+.metric strong { color: var(--accent-blue); }
+.metric small { color: var(--muted); }
+.chap-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.chap-card:hover { border-color: var(--emerald); box-shadow: var(--shadow-md); }
+.chap-card .num { background: var(--accent-blue-tint); color: var(--accent-blue); }
+.chap-card small { color: var(--muted); }
+.chap-card .status { color: var(--emerald); }
+[data-theme="dark"] .chap-card .status { color: #5ec4b6; }
+.legend .b { background: var(--accent-blue-tint); color: var(--accent-blue); }
+.legend .g { background: var(--tint-green); color: var(--text-green); }
+.legend .o { background: var(--tint-orange); color: var(--text-orange); }
+.legend .r { background: var(--tint-red); color: var(--text-red); }
+.source-figure {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+.source-figure .scroller { background: var(--surface); }
+.source-figure figcaption { color: var(--muted); }
+.phase-outline { background: var(--surface); border: 1px solid var(--border); }
+.progress { accent-color: var(--emerald); }
+.subtle { color: var(--muted); }
+.row input[type="search"] { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.glossary-search { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.formblock pre { background: var(--surface-muted); }
+
+/* --- Review-warning notice: same words, tokenised (warning callout) --- */
+.notice {
+  background: var(--tint-orange);
+  color: var(--text-orange);
+  border-left: 4px solid #c2410c;
+}
+[data-theme="dark"] .notice { border-left-color: var(--gold); }
+
+/* --- Study sections (dashboard / directories / roadmap) --- */
+.study-grid > div, .study-dirs a {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+}
+.study-grid strong { color: var(--heading); }
+.study-dirs a:hover { background: var(--accent-blue-tint); }
+.study-links a { color: var(--link); }
+.study-goal select {
+  border: 1px solid var(--muted);
+  background: var(--surface);
+  color: var(--text);
+}
+.study-nav button[aria-pressed="true"] { background: var(--emerald-dark); }
+
+/* --- Section-number colour key (kept; chips are self-contained) --- */
+.section[data-n="11"] h2 span, .section[data-n="10"] h2 span,
+.section[data-n="12"] h2 span {
+  background: var(--tint-orange); color: var(--text-orange);
+}
+.section[data-n="15"] h2 span, .section[data-n="22"] h2 span,
+.section[data-n="23"] h2 span {
+  background: var(--tint-green); color: var(--text-green);
+}
+.section[data-n="20"] h2 span {
+  background: var(--tint-red); color: var(--text-red);
+}
+
+/* --- Phase-3 / Phase-4 injected components (tokens swapped in the JS
+       files themselves; these rules only add the dark-theme surface) --- */
+.p3-figure, .p3-intro { background: var(--surface); border-color: var(--border); }
+.p3-figure figcaption { color: var(--muted); }
+
+/* ==========================================================================
+   Callout boxes (6 styles) — defined here for later tranches to apply.
+   The full Mistakes/Tips sections stay as they are; a callout is an EXTRA
+   box around the most important point, never a replacement.
+   Usage: <div class="lpa-callout lpa-callout-tip" role="note">
+            <p>…the passage's own words…</p></div>
+   The label comes from CSS (UI chrome), the words stay the lesson's own.
+   ========================================================================== */
+.lpa-callout {
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-blue);
+  background: var(--surface-muted);
+}
+.lpa-callout::before {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.lpa-callout p { margin: 3px 0; }
+.lpa-callout-key { border-left-color: var(--accent-blue); background: var(--accent-blue-tint); }
+.lpa-callout-key::before { content: "Key rule"; color: var(--accent-blue); }
+.lpa-callout-exception { border-left-color: var(--gold); background: var(--tint-orange); }
+.lpa-callout-exception::before { content: "Exception"; color: var(--gold-text); }
+.lpa-callout-mistake { border-left-color: #b91c1c; background: var(--tint-red); }
+.lpa-callout-mistake::before { content: "Common mistake"; color: var(--text-red); }
+.lpa-callout-tip { border-left-color: var(--emerald); background: var(--tint-green); }
+.lpa-callout-tip::before { content: "Practice tip"; color: var(--text-green); }
+.lpa-callout-caselaw { border-left-color: var(--burgundy); background: var(--surface-muted); }
+.lpa-callout-caselaw::before { content: "Case law"; color: var(--burgundy); }
+[data-theme="dark"] .lpa-callout-caselaw::before { color: var(--burgundy-soft); }
+.lpa-callout-warning { border-left-color: #c2410c; background: var(--tint-orange); }
+.lpa-callout-warning::before { content: "Warning"; color: var(--text-orange); }
+
+/* ==========================================================================
+   Navigation system (§4) — second nav row, breadcrumbs, sidebar, bottom
+   bar, floating buttons, directory visuals, syllabus dialog, toast.
+   ========================================================================== */
+
+/* --- Skip-to-content link (first tab stop; visible on focus) --- */
+.lpa-skip {
+  position: absolute;
+  left: 12px;
+  top: -70px;
+  z-index: 100;
+  background: var(--navy);
+  color: var(--on-navy);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.lpa-skip:focus { top: 12px; }
+
+/* --- Second nav row (dedicated nav buttons, inside the sticky top bar) --- */
+.lpa-navrow {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.lpa-navrow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--nav-btn);
+  color: var(--on-navy);
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+.lpa-navrow button:hover { background: var(--emerald); }
+.lpa-navrow button[disabled] { opacity: 0.45; cursor: default; }
+.lpa-navrow button[disabled]:hover { background: var(--nav-btn); }
+.lpa-navrow button svg { width: 17px; height: 17px; flex-shrink: 0; }
+.lpa-navrow .lpa-nav-sep {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 2px 4px;
+}
+.lpa-navrow .lpa-theme-btn { margin-inline-start: auto; }
+
+/* --- Breadcrumbs (inside chapters, under the top bar) --- */
+.lpa-crumbs {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 20px 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.lpa-crumbs[hidden] { display: none; }
+.lpa-crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.lpa-crumbs li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.lpa-crumbs a { color: var(--link); text-decoration: none; }
+.lpa-crumbs a:hover { text-decoration: underline; }
+.lpa-crumbs [aria-current="page"] { color: var(--text); font-weight: 650; }
+
+/* --- Collapsible sidebar: hides the chapter section list --- */
+body.lpa-sidebar-hidden .chapter:not([hidden]) .layout { grid-template-columns: 1fr; }
+body.lpa-sidebar-hidden .chapter:not([hidden]) aside { display: none; }
+body.lpa-sidebar-hidden .chapter:not([hidden]) .layout main { max-width: var(--measure); margin: 0 auto; }
+
+/* --- Fixed Back button: always visible, safe-area aware --- */
+.lpa-back-fab {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--navy);
+  color: var(--on-navy);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+.lpa-back-fab svg { width: 18px; height: 18px; }
+
+/* --- Floating Back-to-Top button --- */
+.lpa-top-fab {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--emerald);
+  color: var(--on-navy);
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.lpa-top-fab.lpa-visible { opacity: 1; pointer-events: auto; }
+.lpa-top-fab svg { width: 18px; height: 18px; }
+
+/* --- Mobile bottom navigation (phones only) --- */
+.lpa-bottomnav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--navy);
+  color: var(--on-navy);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.lpa-bottomnav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  color: var(--on-navy);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  min-width: 56px;
+  border-radius: var(--radius-sm);
+}
+.lpa-bottomnav button svg { width: 20px; height: 20px; }
+.lpa-bottomnav button:hover { background: rgba(255, 255, 255, 0.12); }
+@media (max-width: 800px) {
+  .lpa-bottomnav { display: flex; }
+  .lpa-back-fab { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .lpa-top-fab { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: 64px; }
+  .lpa-navrow button .lpa-btn-label { display: none; }
+  .lpa-navrow button { padding: 8px 10px; }
+  .lpa-crumbs { padding: 8px 10px 0; }
+}
+
+/* --- Expandable subject directories (phase groups on the home page) --- */
+.lpa-phase-dir {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  margin: 10px 0 14px;
+}
+.lpa-phase-dir > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 12px 14px;
+  list-style: none;
+  font-weight: 700;
+}
+.lpa-phase-dir > summary::-webkit-details-marker { display: none; }
+.lpa-phase-dir > summary::before {
+  content: "▸";
+  color: var(--gold-text);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.lpa-phase-dir[open] > summary::before { content: "▾"; }
+.lpa-phase-dir .lpa-phase-art {
+  width: 64px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+}
+.lpa-phase-dir .lpa-phase-progress { margin-inline-start: auto; text-align: right; font-size: 0.82rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lpa-phase-dir .lpa-phase-bar {
+  display: block;
+  width: 110px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  margin-top: 4px;
+  overflow: hidden;
+}
+.lpa-phase-dir .lpa-phase-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--emerald);
+}
+.lpa-phase-dir .chap-grid { padding: 0 14px 14px; }
+
+/* --- Per-card phase marker (coloured edge + phase label) --- */
+.chap-card.lpa-phase-1 { border-inline-start: 4px solid var(--navy); }
+.chap-card.lpa-phase-2 { border-inline-start: 4px solid var(--emerald); }
+.chap-card.lpa-phase-3 { border-inline-start: 4px solid var(--gold); }
+.chap-card.lpa-phase-4 { border-inline-start: 4px solid var(--burgundy); }
+
+/* --- Visual section markers: small gold diamond before each side-list link --- */
+aside a::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-right: 8px;
+  vertical-align: 1px;
+  flex-shrink: 0;
+}
+aside a { display: flex; align-items: baseline; }
+/* Fix Round 3, Defect 2 — sidebar Punjabi squeeze (Ch 31–40).
+   Phase-04 sidebar links wrap the Punjabi gloss in <span lang="pa">, while
+   Ch 1–30 links carry the Punjabi as plain text. In a flex container every
+   child — and every text run split by an element — becomes its own flex
+   item, so a Phase-04 link is laid out as [diamond] [English…(] [span] [)]:
+   the span is blockified into a narrow right-hand column (26–105px of the
+   222px link width) and the parentheses land in different columns, which
+   scrambles the reading order ("…of ਜ਼ਰੂਰੀ )" / "(ਤੱਤ"). `display: contents`
+   dissolves the span's box, so its text joins the surrounding anonymous
+   flex item exactly as in Ch 1–30 (diamond + one text item) and wraps
+   full-width. No text, markup or other layout changes. */
+aside a span { display: contents; }
+
+/* --- Syllabus dialog --- */
+.lpa-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 39, 64, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 12px calc(12px + env(safe-area-inset-bottom));
+  overflow: auto;
+}
+.lpa-dialog-backdrop[hidden] { display: none; }
+.lpa-dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  max-width: 860px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  max-height: 92vh;
+  overflow: auto;
+}
+.lpa-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+.lpa-dialog-head h2 { margin: 0; font-size: 1.25rem; }
+.lpa-dialog-body { padding: 16px 18px; }
+.lpa-dialog-body h3 { margin: 18px 0 8px; color: var(--heading); }
+.lpa-dialog-body .lpa-pathmap { width: 100%; height: auto; }
+.lpa-syllabus-phase { border: 1px solid var(--border); border-radius: var(--radius-md); margin: 10px 0; }
+.lpa-syllabus-phase > summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lpa-syllabus-phase > summary::-webkit-details-marker { display: none; }
+.lpa-syllabus-phase > summary::before { content: "▸"; color: var(--gold-text); }
+.lpa-syllabus-phase[open] > summary::before { content: "▾"; }
+.lpa-syllabus-phase .lpa-phase-progress { margin-inline-start: auto; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.lpa-syllabus-chapter { margin: 4px 12px; }
+.lpa-syllabus-chapter > summary { cursor: pointer; padding: 6px 4px; font-weight: 650; list-style: none; }
+.lpa-syllabus-chapter > summary::-webkit-details-marker { display: none; }
+.lpa-syllabus-chapter > summary::before { content: "▸"; color: var(--gold-text); margin-right: 6px; }
+.lpa-syllabus-chapter[open] > summary::before { content: "▾"; }
+.lpa-syllabus-chapter ul { margin: 4px 0 10px 22px; padding: 0; font-size: 0.9rem; }
+.lpa-syllabus-chapter li { padding: 2px 0; }
+.lpa-syllabus-chapter li button {
+  background: none;
+  color: var(--link);
+  padding: 2px 0;
+  font: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lpa-syllabus-chapter li button:hover { text-decoration: underline; }
+.lpa-syllabus-note { font-size: 0.85rem; color: var(--muted); }
+
+/* --- Toast (status messages, e.g. the Bookmarks hook) --- */
+.lpa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 70;
+  background: var(--navy);
+  color: var(--on-navy);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.lpa-toast[hidden] { display: none; }
+@media (min-width: 801px) {
+  .lpa-toast { bottom: 24px; }
+}
+
+/* --- Dark-theme fixes for embedded SVG pictures (kept light, as drawn) --- */
+[data-theme="dark"] .hero { border-color: var(--border); }
+[data-theme="dark"] .diagram svg,
+[data-theme="dark"] .hero svg { filter: none; }
+
+/* ==========================================================================
+   Fix round 2 — defect 2: sticky header overlap + chapter sidebar
+   (2026-12-09, Worker C — CSS/layout only, no text changes;
+    v2 2026-12-09, Worker C2 — middle-band shortfall fix)
+   --------------------------------------------------------------------------
+   MEASURED CAUSE (desktop — see worker-c2-middle-band.md):
+   The sticky top bar is ONE <nav> holding THREE flex rows. The v1 patch
+   measured it as ~196px tall at 1920px, but that assumed row 1 holds only
+   title + Home + <select>. The verifier PROVED (jsdom parse probe, and
+   re-proved here) that #wb-search, #wb-theme and .wb-font-group, although
+   written INSIDE <select id="chapterSelect"> in the raw markup, are NOT
+   dropped by the HTML parser — the parser ejects them into the nav row
+   (HTML spec: "in select" insertion mode ignores non-option start tags,
+   so they are processed as if the select had already closed). They DO
+   render, in row 1. Worker C's "dropped, never render" was wrong.
+   Row 1 is therefore title + Home + select + search + theme + font-group,
+   and the <select> itself is far wider than either Worker C or the
+   verifier assumed: the phase-03/04 scripts append options 21-40, and the
+   longest is the 127-character Chapter 40 option (~831px of text at 14px),
+   so the select is ~873px wide (text + 18px padding + ~24px arrow).
+   Corrected row-1 minimum width is ~1790px, so row 1 wraps below viewport
+   ~1838px (not ~968px as v1 assumed, nor ~1525px as the verifier
+   estimated from a 545px select). Wrap thresholds, re-measured with
+   PIL/DejaVu (Latin) + the vendored Noto Sans Gurmukhi woff2 (Gurmukhi,
+   raqm-shaped) + greedy flex-wrap simulation (same stand-in method as
+   Worker C and the verifier; +/-10%):
+     row 1 2->1 rows at viewport ~1838px
+     .lpa-navrow 2->1 rows at viewport ~1662px
+     row 1 3->2 rows at viewport ~1371px
+     .lpa-navrow 3->2 rows at viewport ~852px
+   Bar heights by viewport (padding 28px + 12px row gaps + row heights):
+     >=~1841px: 195px (3 rows)      1662-~1840px: 249-253px (4 rows)
+     1381-1661px: 314px (5 rows)    861-1380px: 368-371px (6 rows)
+     801-860px: 429px (7 rows)
+   v1's middle band (1100-1779px, 264px) was therefore ~42-50px SHORT
+   across 1381-1661px, v1's wide band (212px) was ~37px SHORT at
+   1780-~1840px, and v1's narrow band (374px) cleared 861-1099px by only
+   ~3-5px and was ~55px SHORT at 801-860px. The five bands below fix all
+   of that. Breakpoints sit ABOVE the measured thresholds (DejaVu is wider
+   than system-ui, so true thresholds run lower; the margin also covers
+   the dark-mode "Light mode" label, +1 char): erring toward the larger
+   offset is safe (a little extra gap above a jumped-to section, never a
+   hidden heading). Clearance is +13 to +18px in every band.
+   Mobile (<=800px) is untouched: the inline media query already makes
+   the nav static and the aside static there.
+   ========================================================================== */
+
+/* --- Defect 2a: breadcrumbs are NOT a sticky bar ---------------------------
+   .lpa-crumbs is a <nav>, so it inherited position:sticky;top:0,
+   background:#142740, display:flex and z-index:2 from the generic inline
+   `nav` rules. It is meant to sit in normal flow under the top bar
+   ("Breadcrumbs (inside chapters, under the top bar)"). Reset exactly the
+   inherited properties that made it a second sticky dark bar. */
+.lpa-crumbs {
+  position: static;
+  display: block;
+  background: transparent;
+}
+
+/* --- Defect 1 (Round 3): the chapter article needs a scroll-margin too ------
+   Round 2 gave scroll-margin-top to .section / .study-home / .study-anchor
+   only. A chapter article had margin 0, so both route()'s scrollIntoView
+   on a fresh load / reload and the browser's own fragment scroll to
+   #chapterN landed the article top at viewport top (scrollY = article
+   offset: 225px at 1920px, 365px at 1280px), hiding the breadcrumb under
+   the sticky bar and clipping the H1 top. The article margin is the
+   section band + 68px: the band clears the sticky bar, and the 68px
+   covers the breadcrumb row, which sits directly above the article in
+   flow and wraps for the longest titles at narrow widths (measured:
+   34px, one line, at 1920/1280px for all 40 chapters; up to 88px for
+   Chapter 40 at 801-880px). The article's document offset is bar +
+   crumbs, so the computed landing is at or below scrollY 0 in every
+   band (minimum measured slack 50px) and the browser clamps to the
+   correct chapter landing, scrollY 0. Mobile (<=800px) is untouched:
+   the nav is static there, so margin 0 is correct. */
+/* --- Defect 2b: scroll offsets must clear the whole sticky top bar --------
+   Ultra-wide desktop (>=1900px): bar is 3 rows, ~195px tall. */
+@media (min-width: 1900px) {
+  .section { scroll-margin-top: 212px; }
+  article.chapter { scroll-margin-top: 280px; }
+  .study-home, .study-anchor { scroll-margin-top: 212px; }
+  aside { top: 208px; max-height: calc(100vh - 224px); }
+}
+/* Wide desktop (1700-1899px): row 1 wraps to 2 lines, bar ~249-253px. */
+@media (min-width: 1700px) and (max-width: 1899px) {
+  .section { scroll-margin-top: 266px; }
+  article.chapter { scroll-margin-top: 334px; }
+  .study-home, .study-anchor { scroll-margin-top: 266px; }
+  aside { top: 262px; max-height: calc(100vh - 278px); }
+}
+/* Mid desktop (1400-1699px): row 1 in 2 lines + .lpa-navrow in 2 rows,
+   bar ~314px. This is the band v1 left ~42-50px short. */
+@media (min-width: 1400px) and (max-width: 1699px) {
+  .section { scroll-margin-top: 330px; }
+  article.chapter { scroll-margin-top: 398px; }
+  .study-home, .study-anchor { scroll-margin-top: 330px; }
+  aside { top: 326px; max-height: calc(100vh - 342px); }
+}
+/* Lower-mid desktop (880-1399px): row 1 in 3 lines + .lpa-navrow in
+   2 rows, bar ~368-371px. v1's 374px cleared this by only ~3-5px. */
+@media (min-width: 880px) and (max-width: 1399px) {
+  .section { scroll-margin-top: 386px; }
+  article.chapter { scroll-margin-top: 454px; }
+  .study-home, .study-anchor { scroll-margin-top: 386px; }
+  aside { top: 382px; max-height: calc(100vh - 398px); }
+}
+/* Narrow desktop (801-879px): .lpa-navrow takes a 3rd row as well,
+   bar ~429px. v1's 374px was ~55px short here. */
+@media (min-width: 801px) and (max-width: 879px) {
+  .section { scroll-margin-top: 446px; }
+  article.chapter { scroll-margin-top: 514px; }
+  .study-home, .study-anchor { scroll-margin-top: 446px; }
+  aside { top: 442px; max-height: calc(100vh - 458px); }
+}

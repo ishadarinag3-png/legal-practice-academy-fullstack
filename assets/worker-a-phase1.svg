@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t d">
+  <title id="t">Illustration: the scales of justice above an open book</title>
+  <desc id="d">Original flat-style illustration for Phase 1, Foundations. No real person, place or emblem is shown.</desc>
+  <rect width="320" height="200" fill="#FAF6EC"/>
+  <rect x="24" y="150" width="272" height="14" rx="7" fill="#142740"/>
+  <!-- open book -->
+  <path d="M70 128 Q110 112 160 128 Q210 112 250 128 L250 158 Q210 142 160 158 Q110 142 70 158 Z" fill="#FFFFFF" stroke="#142740" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M160 128 L160 158" stroke="#142740" stroke-width="4"/>
+  <path d="M88 138 h52 M88 148 h52 M180 138 h52 M180 148 h52" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  <!-- scales -->
+  <path d="M160 118 V52" stroke="#B69A59" stroke-width="6" stroke-linecap="round"/>
+  <path d="M118 62 H202" stroke="#B69A59" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="46" r="8" fill="#B69A59"/>
+  <path d="M118 62 L104 92 M118 62 L132 92" stroke="#142740" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 92 A14 12 0 0 0 140 92 Z" fill="#DBEAFE" stroke="#142740" stroke-width="4"/>
+  <path d="M202 62 L188 92 M202 62 L216 92" stroke="#142740" stroke-width="4" stroke-linecap="round"/>
+  <path d="M180 92 A14 12 0 0 0 224 92 Z" fill="#DBEAFE" stroke="#142740" stroke-width="4"/>
+</svg>
